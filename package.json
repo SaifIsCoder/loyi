@@ -1,0 +1,22 @@
+{
+  "name": "loyii-ecommerce",
+  "version": "1.0.0",
+  "description": "A modern e-commerce website with Stripe payment integration, built with HTML, CSS, JavaScript, and Firebase.",
+  "main": "index.html",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "dev": "cd backend && node server.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "stripe",
+    "firebase",
+    "shopping-cart"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

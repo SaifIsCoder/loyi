@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casmart - Biggest shopping center (cart + wishlist)</title>
+
+    <!-- 
+    - favicon
+  -->
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <!-- 
+    - custom css link
+  -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <!-- Additional styles for product card hover effects -->
+    <style>
+      /* Smooth image zoom on hover, keep card size (no layout shift) */
+      .card-banner {
+        position: relative;
+        overflow: hidden; /* prevent image from expanding the card */
+        border-radius: 8px; /* match your UI */
+      }
+
+      .card-banner img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 350ms cubic-bezier(0.2, 0.9, 0.3, 1), filter 350ms;
+        transform-origin: center center;
+        will-change: transform;
+      }
+
+      /* slightly scale & sharpen on hover */
+      .card-banner:hover img,
+      .card-banner:focus-within img {
+        transform: scale(1.08);
+        filter: contrast(1.02) saturate(1.02);
+      }
+
+      /* optional: subtle overlay on hover */
+      .card-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transition: background-color 350ms;
+      }
+      .card-banner:hover::after {
+        background: rgba(0, 0, 0, 0.03);
+      }
+    </style>
+
+    <!-- 
+    - google font link
+  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- original header (unchanged) -->
+    <header class="header" data-header>
+      <div class="container">
+        <div class="overlay" data-overlay></div>
+
+        <div class="header-search">
+          <input
+            type="search"
+            name="search"
+            placeholder="Search Product..."
+            class="input-field"
+          />
+
+          <button class="search-btn" aria-label="Search">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+        </div>
+
+        <a href="#" class="logo">
+          <img
+            src="https://loyi.pk/cdn/shop/files/loyi_logo.png?v=1739271965&width=100"
+            alt="Casmart logo"
+            width="70"
+            height="30"
+          />
+        </a>
+
+        <div class="header-actions">
+          <button class="header-action-btn">
+            <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Sign in</p>
+          </button>
+
+          <button class="header-action-btn">
+            <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Search</p>
+          </button>
+
+          <button class="header-action-btn" id="open-cart-btn">
+            <ion-icon name="cart-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Cart</p>
+
+            <div class="btn-badge green" id="cart-count" aria-hidden="true">
+              0
+            </div>
+          </button>
+
+          <button class="header-action-btn" id="open-wishlist-btn">
+            <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Wishlist</p>
+
+            <div class="btn-badge" id="wishlist-count" aria-hidden="true">
+              0
+            </div>
+          </button>
+        </div>
+
+        <button class="nav-open-btn" data-nav-open-btn aria-label="Open Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navbar" data-navbar>
+          <div class="navbar-top">
+            <a href="#" class="logo">
+              <img
+                src="./assets/images/logo.svg"
+                alt="Casmart logo"
+                width="130"
+                height="31"
+              />
+            </a>
+
+            <button
+              class="nav-close-btn"
+              data-nav-close-btn
+              aria-label="Close Menu"
+            >
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+
+          <ul class="navbar-list">
+            <li>
+              <a href="/" class="navbar-link">Home</a>
+            </li>
+
+            <li>
+              <a href="shop.html" class="navbar-link">Shop</a>
+            </li>
+
+            <li>
+              <a href="about.html" class="navbar-link">About</a>
+            </li>
+
+            <li>
+              <a href="blog.html" class="navbar-link">Blog</a>
+            </li>
+
+            <li>
+              <a href="#contact" class="navbar-link">Contact</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section product">
+        <div class="container">
+          <h2 class="h2 section-title">Products of the week</h2>
+
+          <ul class="filter-list">
+            <li>
+              <button class="filter-btn active">All Products</button>
+            </li>
+
+            <li>
+              <button class="filter-btn">Best Seller</button>
+            </li>
+
+            <li>
+              <button class="filter-btn">Hot Collection</button>
+            </li>
+
+            <li>
+              <button class="filter-btn">Trendy</button>
+            </li>
+
+            <li>
+              <button class="filter-btn">New Arrival</button>
+            </li>
+          </ul>
+
+          <ul class="product-list">
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-1.jpg"
+                      alt="Varsi Leather Bag"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-badge red">-25%</div>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Varsi Leather Bag</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="48.75">&pound;48.75</data>
+
+                    <data value="65.00">&pound;65.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-2.jpg"
+                      alt="Fit Twill Shirt for Woman"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-badge green">New</div>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Fit Twill Shirt for Woman</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="62.00">&pound;62.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-3.jpg"
+                      alt="Grand Atlantic Chukka Boots"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Grand Atlantic Chukka Boots</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="32.00">&pound;32.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-4.jpg"
+                      alt="Women's Faux-Trim Shirt"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Women's Faux-Trim Shirt</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="84.00">&pound;84.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-5.jpg"
+                      alt="Soft Touch Interlock Polo"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Soft Touch Interlock Polo</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="45.00">&pound;45.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-6.jpg"
+                      alt="Casmart Smart Watch"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Casmart Smart Watch</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="30.00">&pound;30.00</data>
+
+                    <data value="38.00">&pound;38.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-7.jpg"
+                      alt="Casmart Smart Glass"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Casmart Smart Glass</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="25.00">&pound;25.00</data>
+
+                    <data value="39.00">&pound;39.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-8.jpg"
+                      alt="Cotton Shirt for Men"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Cotton Shirt for Men</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="85.00">&pound;85.00</data>
+
+                    <data value="99.00">&pound;99.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="product-card">
+                <figure class="card-banner">
+                  <a href="#">
+                    <img
+                      src="./assets/images/product-10.jpg"
+                      alt="Ribbed Cotton Bodysuits"
+                      loading="lazy"
+                      width="800"
+                      height="1034"
+                      class="w-100"
+                    />
+                  </a>
+
+                  <div class="card-badge green">New</div>
+
+                  <div class="card-actions">
+                    <button class="card-action-btn" aria-label="Quick view">
+                      <ion-icon name="eye-outline"></ion-icon>
+                    </button>
+
+                    <button class="card-action-btn cart-btn">
+                      <ion-icon
+                        name="bag-handle-outline"
+                        aria-hidden="true"
+                      ></ion-icon>
+
+                      <p>Add to Cart</p>
+                    </button>
+
+                    <button
+                      class="card-action-btn"
+                      aria-label="Add to Whishlist"
+                    >
+                      <ion-icon name="heart-outline"></ion-icon>
+                    </button>
+                  </div>
+                </figure>
+
+                <div class="card-content">
+                  <h3 class="h4 card-title">
+                    <a href="#">Ribbed Cotton Bodysuits</a>
+                  </h3>
+
+                  <div class="card-price">
+                    <data value="71.00">&pound;71.00</data>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <button class="btn btn-outline">View All Products</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="cart-modal" aria-hidden="true">
+      <div
+        class="cart-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div class="cart-header">
+          <h3>Shopping Cart</h3>
+          <div style="display: flex; gap: 10px">
+            <button
+              id="clear-cart"
+              class="btn-small bg-green"
+              title="Clear cart"
+              style="background-color: red; color: white"
+            >
+              Clear
+            </button>
+            <button
+              id="close-cart"
+              class="btn-small"
+              style="background-color: orangered; color: white"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+        <div class="cart-body" id="cart-items">
+          <!-- items rendered here -->
+        </div>
+        <div class="cart-footer">
+          <div>
+            <strong>Subtotal:</strong>
+            <span id="cart-subtotal">&pound;0.00</span>
+          </div>
+          <div>
+            <button
+              id="checkout-btn"
+              class="btn-small"
+              style="background-color: green; color: white"
+            >
+              Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+    - #FOOTER (unchanged)
+  -->
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <img src="./assets/images/logo.svg" alt="Casmart logo" />
+            </a>
+
+            <p class="footer-text">
+              Casmart is a fashion theme for presents a complete wardrobe of
+              uniquely crafted Ethnic Wear, Casuals, Edgy Denims, & Accessories
+              inspired from the most contemporary
+            </p>
+
+            <ul class="social-list">
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-twitter"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-instagram"></ion-icon>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="social-link">
+                  <ion-icon name="logo-pinterest"></ion-icon>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <ul class="footer-list">
+            <li>
+              <p class="footer-list-title">Information</p>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">About Company</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Payment Type</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Awards Winning</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">World Media Partner</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Become an Agent</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Refund Policy</a>
+            </li>
+          </ul>
+
+          <ul class="footer-list">
+            <li>
+              <p class="footer-list-title">Category</p>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Handbags & Wallets</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Women's Clothing</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Plus Sizes</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Complete Your Look</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Baby Corner</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Man & Woman Shoe</a>
+            </li>
+          </ul>
+
+          <ul class="footer-list">
+            <li>
+              <p class="footer-list-title">Help & Support</p>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Dealers & Agents</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">FAQ Information</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Return Policy</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Shipping & Delivery</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">Order Tranking</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-link">List of Shops</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <p class="copyright">
+            &copy; 2022 <a href="#">codewithsadee</a>. All Rights Reserved
+          </p>
+
+          <ul class="footer-bottom-list">
+            <li>
+              <a href="#" class="footer-bottom-link">Privacy Policy</a>
+            </li>
+
+            <li>
+              <a href="#" class="footer-bottom-link">Terms & Conditions</a>
+            </li>
+
+            <li>
+              <a href="contact.html" class="footer-bottom-link">Sitemap</a>
+            </li>
+          </ul>
+
+          <div class="payment">
+            <p class="payment-title">We Support</p>
+
+            <img
+              src="./assets/images/payment-img.png"
+              alt="Online payment logos"
+              class="payment-img"
+            />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- existing custom js -->
+    <script src="./assets/js/script.js"></script>
+
+    <!-- ionicon link -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+
+    <!-- Universal Cart & Wishlist script -->
+    <script src="./assets/js/cart.js"></script>
+    <script>
+      (function () {
+        const checkoutBtn = document.getElementById("checkout-btn");
+        if (!checkoutBtn) return;
+
+        checkoutBtn.addEventListener("click", async () => {
+          try {
+            checkoutBtn.disabled = true;
+            const original = checkoutBtn.textContent;
+            checkoutBtn.textContent = "Preparing checkout...";
+
+            const cart = JSON.parse(
+              localStorage.getItem("casmart_cart_v1") || "[]"
+            );
+
+            if (cart.length === 0) {
+              if (typeof showToast === "function") {
+                showToast("Your cart is empty!", "warning");
+              }
+              checkoutBtn.disabled = false;
+              checkoutBtn.textContent = original;
+              return;
+            }
+
+            // Use relative API path for Vercel deployment
+            const apiUrl = "/api/create-checkout-session";
+            const res = await fetch(apiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ items: cart }),
+            });
+
+            const text = await res.text();
+            let data;
+
+            try {
+              data = JSON.parse(text);
+            } catch (e) {
+              console.error("Server returned non-JSON:", text);
+              if (typeof showToast === "function") {
+                showToast("Server error: invalid response.", "error");
+              }
+              checkoutBtn.disabled = false;
+              checkoutBtn.textContent = original;
+              return;
+            }
+
+            if (data.url) {
+              window.location = data.url;
+            } else {
+              if (typeof showToast === "function") {
+                showToast("Server error: no checkout URL returned.", "error");
+              }
+              checkoutBtn.disabled = false;
+              checkoutBtn.textContent = original;
+            }
+          } catch (err) {
+            console.error(err);
+            if (typeof showToast === "function") {
+              showToast("Network error: " + err.message, "error");
+            }
+            checkoutBtn.disabled = false;
+            checkoutBtn.textContent = "Checkout";
+          }
+        });
+      })();
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Products using IMG1-IMG10 (products without categories)
+        const uncategorizedProducts = [
+          {
+            title: "Premium Skincare Product 1",
+            price: 299,
+            oldPrice: 450,
+            badge: "New",
+            img: "./assets/images/IMG1.JPG",
+          },
+          {
+            title: "Premium Skincare Product 2",
+            price: 349,
+            oldPrice: 500,
+            badge: "Hot",
+            img: "./assets/images/IMG2.JPG",
+          },
+          {
+            title: "Premium Skincare Product 3",
+            price: 279,
+            oldPrice: 400,
+            badge: null,
+            img: "./assets/images/IMG3.JPG",
+          },
+          {
+            title: "Premium Skincare Product 4",
+            price: 319,
+            oldPrice: 480,
+            badge: "New",
+            img: "./assets/images/IMG4.JPG",
+          },
+          {
+            title: "Premium Skincare Product 5",
+            price: 269,
+            oldPrice: 420,
+            badge: null,
+            img: "./assets/images/IMG5.JPG",
+          },
+          {
+            title: "Premium Skincare Product 6",
+            price: 329,
+            oldPrice: 490,
+            badge: "Hot",
+            img: "./assets/images/IMG6.JPG",
+          },
+          {
+            title: "Premium Skincare Product 7",
+            price: 289,
+            oldPrice: 440,
+            badge: "New",
+            img: "./assets/images/IMG7.JPG",
+          },
+          {
+            title: "Premium Skincare Product 8",
+            price: 309,
+            oldPrice: 460,
+            badge: null,
+            img: "./assets/images/IMG8.JPG",
+          },
+          {
+            title: "Premium Skincare Product 9",
+            price: 339,
+            oldPrice: 510,
+            badge: "Hot",
+            img: "./assets/images/IMG9.JPG",
+          },
+          {
+            title: "Premium Skincare Product 10",
+            price: 259,
+            oldPrice: 390,
+            badge: "New",
+            img: "./assets/images/IMG10.JPG",
+          },
+        ];
+
+        // Map categories to product lists (10 items each)
+        const categories = {
+          "Best Seller": [
+            {
+              title: "BB Cream SPF 15 + Niacinamide",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/BBCreamLoyicopy.webp?v=1738916145&width=900",
+            },
+            {
+              title: "Vitamin C 10% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/1000079323.png?v=1755007169&width=900",
+            },
+            {
+              title: "SPF 30 Broad Spectrum Sunblock Sunscreen",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/sunblockloyicopy.webp?v=1738841176&width=900",
+            },
+            {
+              title: "Niacinamide 10% + Zinc 1% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/1000079320.png?v=1755007169&width=900",
+            },
+            {
+              title: "Oil Free Moisturizer",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/Moisturizerloyicopy.webp?v=1738841470&width=900",
+            },
+            {
+              title: "Salicylic Acid Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/Salicylicacidfacewashloyicopy_52954e24-e702-450b-97fc-0974a28557b2.webp?v=1739441923&width=900",
+            },
+            {
+              title: "Vitamin C & Glutathione Glow Cream",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/VitaminCCreamloyicopy_b40e279b-fb3f-4809-9af5-221fa08a88e3.webp?v=1741595609&width=900",
+            },
+            {
+              title: "Glutathione Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/1000079319.png?v=1755007170&width=900",
+            },
+            {
+              title: "Charcoal Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/Charcoalfacewashloyicopy.webp?v=1738839742&width=900",
+            },
+            {
+              title: "Salicylic Acid 2% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/1000079322_a25549c0-d487-4755-b500-27ad7fe2c113.png?v=1755007409&width=900",
+            },
+          ],
+
+          "Hot Collection": [
+            {
+              title: "Retinol Cream Anti-Aging",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Hot",
+              img: "https://loyi.pk/cdn/shop/files/RetinolCreamloyicopy.webp?v=1738914912&width=900",
+            },
+            {
+              title: "Vitamin C Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Hot",
+              img: "https://loyi.pk/cdn/shop/files/Vitamincfacewashloyicopy_45f891a4-6175-423c-b1ea-cc6a68640b0e.webp?v=1740980660&width=900",
+            },
+            {
+              title: "Loyi Hairguard shampoo",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Hot",
+              img: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+            },
+            {
+              title: "Retinol 0.5% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Hot",
+              img: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+            },
+            // rest same 6 products again
+            {
+              title: "BB Cream SPF 15 + Niacinamide",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/BBCreamLoyicopy.webp?v=1738916145&width=900",
+            },
+            {
+              title: "Vitamin C 10% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079323.png?v=1755007169&width=900",
+            },
+            {
+              title: "Niacinamide 10% + Zinc 1% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079320.png?v=1755007169&width=900",
+            },
+            {
+              title: "Glutathione Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079319.png?v=1755007170&width=900",
+            },
+            {
+              title: "Oil Free Moisturizer",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/Moisturizerloyicopy.webp?v=1738841470&width=900",
+            },
+            {
+              title: "Vitamin C & Glutathione Glow Cream",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/VitaminCCreamloyicopy_b40e279b-fb3f-4809-9af5-221fa08a88e3.webp?v=1741595609&width=900",
+            },
+          ],
+
+          Trendy: [
+            {
+              title: "Hyaluronic Acid Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Trendy",
+              img: "https://loyi.pk/cdn/shop/files/1000079320.png?v=1755007169&width=900",
+            },
+            {
+              title: "Kojic Acid Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Trendy",
+              img: "https://loyi.pk/cdn/shop/files/Charcoalfacewashloyicopy.webp?v=1738839742&width=900",
+            },
+            {
+              title: "Niacinamide Night Cream",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Trendy",
+              img: "https://loyi.pk/cdn/shop/files/VitaminCCreamloyicopy_b40e279b-fb3f-4809-9af5-221fa08a88e3.webp?v=1741595609&width=900",
+            },
+            {
+              title: "Tea Tree Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: "Trendy",
+              img: "https://loyi.pk/cdn/shop/files/Salicylicacidfacewashloyicopy_52954e24-e702-450b-97fc-0974a28557b2.webp?v=1739441923&width=900",
+            },
+            {
+              title: "BB Cream SPF 15 + Niacinamide",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/BBCreamLoyicopy.webp?v=1738916145&width=900",
+            },
+            {
+              title: "Vitamin C 10% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079323.png?v=1755007169&width=900",
+            },
+            {
+              title: "SPF 30 Broad Spectrum Sunblock",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/sunblockloyicopy.webp?v=1738841176&width=900",
+            },
+            {
+              title: "Niacinamide 10% + Zinc 1% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079320.png?v=1755007169&width=900",
+            },
+            {
+              title: "Oil Free Moisturizer",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/Moisturizerloyicopy.webp?v=1738841470&width=900",
+            },
+            {
+              title: "Salicylic Acid 2% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079322_a25549c0-d487-4755-b500-27ad7fe2c113.png?v=1755007409&width=900",
+            },
+          ],
+
+          "New Arrival": [
+            {
+              title: "AHA BHA PHA Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/Charcoalfacewashloyicopy.webp?v=1738839742&width=900",
+            },
+            {
+              title: "Peptide Anti-Aging Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/1000079323.png?v=1755007169&width=900",
+            },
+            {
+              title: "Vitamin C & Glutathione Glow Cream",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/VitaminCCreamloyicopy_b40e279b-fb3f-4809-9af5-221fa08a88e3.webp?v=1741595609&width=900",
+            },
+            {
+              title: "Ceramide Repair Moisturizer",
+              price: 289,
+              oldPrice: 1000,
+              badge: "New",
+              img: "https://loyi.pk/cdn/shop/files/Moisturizerloyicopy.webp?v=1738841470&width=900",
+            },
+            {
+              title: "BB Cream SPF 15 + Niacinamide",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/BBCreamLoyicopy.webp?v=1738916145&width=900",
+            },
+            {
+              title: "Vitamin C 10% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079323.png?v=1755007169&width=900",
+            },
+            {
+              title: "Niacinamide 10% + Zinc 1% Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079320.png?v=1755007169&width=900",
+            },
+            {
+              title: "Glutathione Serum",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/1000079319.png?v=1755007170&width=900",
+            },
+            {
+              title: "Salicylic Acid Facewash",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/Salicylicacidfacewashloyicopy_52954e24-e702-450b-97fc-0974a28557b2.webp?v=1739441923&width=900",
+            },
+            {
+              title: "Retinol Cream Anti-Aging",
+              price: 289,
+              oldPrice: 1000,
+              badge: null,
+              img: "https://loyi.pk/cdn/shop/files/RetinolCreamloyicopy.webp?v=1738914912&width=900",
+            },
+          ],
+        };
+
+        // DOM references
+        const productListEl = document.querySelector(".product-list");
+        const filterButtons = Array.from(
+          document.querySelectorAll(".filter-btn")
+        );
+
+        // Utility to create product card element (keeps markup similar to your template)
+        function createProductCard(item) {
+          const li = document.createElement("li");
+          li.innerHTML = `
+      <div class="product-card">
+        <figure class="card-banner">
+          <a href="#">
+            <img src="${escapeHtml(
+              item.img ||
+                "https://via.placeholder.com/800x1000.png?text=No+Image"
+            )}"
+                 alt="${escapeHtml(
+                   item.title
+                 )}" loading="lazy" width="800" height="1034" class="w-100" />
+          </a>
+          ${
+            item.badge
+              ? `<div class="card-badge ${
+                  item.badge.toLowerCase().includes("new") ? "green" : "red"
+                }">${escapeHtml(item.badge)}</div>`
+              : ""
+          }
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Quick view">
+              <ion-icon name="eye-outline"></ion-icon>
+            </button>
+
+            <button class="card-action-btn cart-btn">
+              <ion-icon name="bag-handle-outline" aria-hidden="true"></ion-icon>
+              <p>Add to Cart</p>
+            </button>
+
+            <button class="card-action-btn wishlist-btn" aria-label="Add to Whishlist">
+              <ion-icon name="heart-outline"></ion-icon>
+            </button>
+          </div>
+        </figure>
+
+        <div class="card-content">
+          <h3 class="h4 card-title"><a href="#">${escapeHtml(
+            item.title
+          )}</a></h3>
+          <div class="card-price">
+            <data value="${Number(item.price).toFixed(2)}">&pound;${Number(
+            item.price
+          ).toFixed(2)}</data>
+            ${
+              item.oldPrice
+                ? `<data value="${Number(item.oldPrice).toFixed(
+                    2
+                  )}">&pound;${Number(item.oldPrice).toFixed(2)}</data>`
+                : ""
+            }
+          </div>
+        </div>
+      </div>
+    `;
+          return li;
+        }
+
+        // render function for a category
+        function renderCategory(name) {
+          let products = [];
+          
+          if (name === "All Products") {
+            // Combine all products from all categories plus uncategorized products
+            const allProducts = [];
+            // Add all products from each category
+            Object.values(categories).forEach((categoryProducts) => {
+              allProducts.push(...categoryProducts);
+            });
+            // Add uncategorized products
+            allProducts.push(...uncategorizedProducts);
+            // Remove duplicates based on title
+            const seen = new Set();
+            products = allProducts.filter((prod) => {
+              if (seen.has(prod.title)) {
+                return false;
+              }
+              seen.add(prod.title);
+              return true;
+            });
+          } else {
+            products = categories[name] || [];
+          }
+          
+          productListEl.innerHTML = ""; // clear
+          const frag = document.createDocumentFragment();
+          products.forEach((prod) => {
+            frag.appendChild(createProductCard(prod));
+          });
+          productListEl.appendChild(frag);
+
+          // re-wire product buttons (cart/wishlist) so existing handlers pick them up
+          // If you have a function wireProductButtons() in your script, call it here.
+          if (typeof wireProductButtons === "function") {
+            wireProductButtons();
+          } else {
+            // quick wiring for this page if wireProductButtons not present
+            document.querySelectorAll(".product-card").forEach((card) => {
+              const cartBtn = card.querySelector(".cart-btn");
+              const wishlistBtn = card.querySelector(".wishlist-btn");
+              const product = {
+                title: card.querySelector(".card-title a").textContent.trim(),
+                img: card.querySelector("img").src,
+                price: parseFloat(
+                  card.querySelector(".card-price data").getAttribute("value")
+                ),
+              };
+              if (cartBtn)
+                cartBtn.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  // simple addToCart hook if present
+                  if (typeof addToCart === "function") addToCart(product);
+                  else {
+                    // fallback: push to localStorage same as your earlier logic
+                    const key = "casmart_cart_v1";
+                    const raw = localStorage.getItem(key) || "[]";
+                    const cart = JSON.parse(raw);
+                    const existing = cart.find(
+                      (i) => i.title === product.title
+                    );
+                    if (existing) existing.quantity += 1;
+                    else cart.push({ ...product, quantity: 1 });
+                    localStorage.setItem(key, JSON.stringify(cart));
+                    // update counts if your function exists
+                    if (typeof renderCart === "function") renderCart();
+                  }
+                });
+              if (wishlistBtn)
+                wishlistBtn.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  if (typeof addToWishlist === "function")
+                    addToWishlist(product);
+                  else {
+                    const key = "casmart_wishlist_v1";
+                    const raw = localStorage.getItem(key) || "[]";
+                    const list = JSON.parse(raw);
+                    if (list.find((i) => i.title === product.title)) {
+                      if (typeof showToast === "function") {
+                        showToast("Already in wishlist", "info");
+                      }
+                      return;
+                    }
+                    list.push(product);
+                    localStorage.setItem(key, JSON.stringify(list));
+                    if (typeof showToast === "function") {
+                      showToast("Added to wishlist", "success");
+                    }
+                  }
+                });
+            });
+          }
+        }
+
+        // simple html escape
+        function escapeHtml(str = "") {
+          return ("" + str).replace(
+            /[&<>"']/g,
+            (m) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              }[m])
+          );
+        }
+
+        // initialize tab click handlers
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filterButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const name = btn.textContent.trim();
+            renderCategory(name);
+            // scroll into view a bit for UX
+            document
+              .querySelector(".section-title")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        // on load render default active tab (or first)
+        const activeBtn =
+          filterButtons.find((b) => b.classList.contains("active")) ||
+          filterButtons[0];
+        if (activeBtn) {
+          activeBtn.click();
+        }
+      });
+    </script>
+
+    <script>
+      (function () {
+        // delegation root
+        const productList = document.querySelector(".product-list");
+        if (!productList) return;
+
+        // helper to find nearest product-card and extract product object
+        function getProductFromCardEl(cardEl) {
+          if (!cardEl) return null;
+          const titleEl = cardEl.querySelector(".card-title a");
+          const imgEl = cardEl.querySelector("img");
+          const priceData = cardEl.querySelector(".card-price data[value]");
+          const title = titleEl ? titleEl.textContent.trim() : "Product";
+          const img = imgEl ? imgEl.getAttribute("src") : "";
+          const price = priceData
+            ? parseFloat(priceData.getAttribute("value"))
+            : null;
+          return { title, img, price };
+        }
+
+        productList.addEventListener("click", (e) => {
+          const btn = e.target.closest(
+            '.cart-btn, .wishlist-btn, .card-action-btn[aria-label="Quick view"]'
+          );
+          if (!btn) return;
+
+          const card = btn.closest(".product-card");
+          if (!card) return;
+
+          // ADD TO CART
+          if (btn.classList.contains("cart-btn")) {
+            e.preventDefault();
+            const product = getProductFromCardEl(card);
+            // If your global addToCart function exists use it
+            if (typeof addToCart === "function") {
+              addToCart(product);
+            } else {
+              // fallback similar to your existing logic
+              const key = "casmart_cart_v1";
+              const raw = localStorage.getItem(key) || "[]";
+              const cart = JSON.parse(raw);
+              const existing = cart.find((i) => i.title === product.title);
+              if (existing) existing.quantity += 1;
+              else cart.push({ ...product, quantity: 1 });
+              localStorage.setItem(key, JSON.stringify(cart));
+              // update UI using your renderCart function if present, else update counts manually
+              if (typeof renderCart === "function") renderCart();
+              else {
+                // update cart-count badge
+                const cartCountEl = document.getElementById("cart-count");
+                const total = cart.reduce((s, i) => s + (i.quantity || 0), 0);
+                if (cartCountEl) cartCountEl.textContent = total;
+              }
+              // small feedback
+              btn.blur();
+              // toast notification
+              if (typeof showToast === "function") {
+                showToast("Added to cart: " + product.title, "success");
+              }
+            }
+            return;
+          }
+
+          // ADD TO WISHLIST
+          if (btn.classList.contains("wishlist-btn")) {
+            e.preventDefault();
+            const product = getProductFromCardEl(card);
+            if (typeof addToWishlist === "function") {
+              addToWishlist(product);
+            } else {
+              const key = "casmart_wishlist_v1";
+              const raw = localStorage.getItem(key) || "[]";
+              const list = JSON.parse(raw);
+              if (list.find((i) => i.title === product.title)) {
+                if (typeof showToast === "function") {
+                  showToast("Already in wishlist", "info");
+                }
+              } else {
+                list.push(product);
+                localStorage.setItem(key, JSON.stringify(list));
+                // update badge
+                const wishlistCountEl =
+                  document.getElementById("wishlist-count");
+                if (wishlistCountEl) wishlistCountEl.textContent = list.length;
+                if (typeof showToast === "function") {
+                  showToast("Added to wishlist: " + product.title, "success");
+                }
+              }
+            }
+            return;
+          }
+
+          // QUICK VIEW (the eye icon) — implement if you want a modal
+          if (
+            btn.matches('.card-action-btn[aria-label="Quick view"]') ||
+            btn.closest('.card-action-btn[aria-label="Quick view"]')
+          ) {
+            e.preventDefault();
+            const product = getProductFromCardEl(card);
+            // very simple quick-view fallback toast; replace with modal if you have one
+            if (typeof showToast === "function") {
+              showToast(
+                product.title +
+                  " - Price: £" +
+                  (product.price != null ? product.price.toFixed(2) : "N/A"),
+                "info",
+                4000
+              );
+            }
+            return;
+          }
+        });
+
+        // Ensure counts are in sync on load (in case addToCart used older code)
+        function syncCountsFromStorage() {
+          try {
+            const cart = JSON.parse(
+              localStorage.getItem("casmart_cart_v1") || "[]"
+            );
+            const wishlist = JSON.parse(
+              localStorage.getItem("casmart_wishlist_v1") || "[]"
+            );
+            const cartCountEl = document.getElementById("cart-count");
+            const wishlistCountEl = document.getElementById("wishlist-count");
+            if (cartCountEl)
+              cartCountEl.textContent = cart.reduce(
+                (s, i) => s + (i.quantity || 0),
+                0
+              );
+            if (wishlistCountEl)
+              wishlistCountEl.textContent = wishlist.length || 0;
+          } catch (err) {
+            console.warn("syncCountsFromStorage error", err);
+          }
+        }
+        // run once now
+        syncCountsFromStorage();
+
+        // optional: observe product-list and re-run sync if products change
+      })();
+    </script>
+
+    <!-- Scroll to Top/Down Buttons -->
+    <button
+      id="scrollTopBtn"
+      aria-label="Scroll to top"
+      style="
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #111;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 999;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+      "
+    >
+      <ion-icon name="arrow-up-outline"></ion-icon>
+    </button>
+
+    <button
+      id="scrollDownBtn"
+      aria-label="Scroll to bottom"
+      style="
+        position: fixed;
+        bottom: 90px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #111;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 999;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+      "
+    >
+      <ion-icon name="arrow-down-outline"></ion-icon>
+    </button>
+
+    <!-- Advertisement Section -->
+    <div
+      id="advertisement"
+      style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        max-width: 500px;
+        width: 90%;
+        display: none;
+      "
+    >
+      <button
+        id="closeAd"
+        style="
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: none;
+          border: none;
+          font-size: 24px;
+          cursor: pointer;
+          color: #666;
+        "
+      >
+        &times;
+      </button>
+      <h3 style="margin-top: 0; color: #111">Special Offer!</h3>
+      <p style="color: #666; line-height: 1.6">
+        Get 20% off on your first order. Use code: <strong>FIRST20</strong>
+      </p>
+      <img
+        src="https://via.placeholder.com/400x200.png?text=Special+Offer"
+        alt="Advertisement"
+        style="width: 100%; border-radius: 8px; margin: 15px 0"
+      />
+      <button
+        onclick="document.getElementById('advertisement').style.display='none'"
+        style="
+          width: 100%;
+          padding: 12px;
+          background: #111;
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          margin-top: 10px;
+        "
+      >
+        Shop Now
+      </button>
+    </div>
+
+    <!-- Utils script -->
+    <script src="./assets/js/utils.js"></script>
+
+    <!-- Scroll buttons and advertisement script -->
+    <script>
+      // Scroll buttons functionality
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      const scrollDownBtn = document.getElementById("scrollDownBtn");
+
+      if (scrollTopBtn && scrollDownBtn) {
+        // Show/hide scroll to top button
+        window.addEventListener("scroll", () => {
+          if (window.pageYOffset > 300) {
+            scrollTopBtn.style.display = "flex";
+            scrollDownBtn.style.display = "none";
+          } else {
+            scrollTopBtn.style.display = "none";
+            scrollDownBtn.style.display = "flex";
+          }
+        });
+
+        // Scroll to top
+        scrollTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Scroll to bottom
+        scrollDownBtn.addEventListener("click", () => {
+          window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth",
+          });
+        });
+      }
+
+      // Advertisement - Show after 3 seconds, only once per session
+      document.addEventListener("DOMContentLoaded", () => {
+        const ad = document.getElementById("advertisement");
+        const closeAdBtn = document.getElementById("closeAd");
+
+        if (ad && typeof SessionStorage !== "undefined") {
+          const adShown = SessionStorage.get("adShown");
+          if (!adShown) {
+            setTimeout(() => {
+              ad.style.display = "block";
+              SessionStorage.set("adShown", "true", 1); // Show once per day
+            }, 3000);
+          }
+
+          if (closeAdBtn) {
+            closeAdBtn.addEventListener("click", () => {
+              ad.style.display = "none";
+            });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

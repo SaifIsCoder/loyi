@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casmart - Biggest shopping center</title>
+
+    <!-- 
+    - favicon
+  -->
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <!-- 
+    - custom css link
+  -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <!-- main fonts (same as your project) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- about page CSS -->
+    <link rel="stylesheet" href="./assets/css/about.css" />
+    <!-- 
+    - google font link
+  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header" data-header>
+      <div class="container">
+        <div class="overlay" data-overlay></div>
+
+        <div class="header-search">
+          <input
+            type="search"
+            name="search"
+            placeholder="Search Product..."
+            class="input-field"
+          />
+
+          <button class="search-btn" aria-label="Search">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+        </div>
+
+        <a href="#" class="logo">
+            <img
+            src="https://loyi.pk/cdn/shop/files/loyi_logo.png?v=1739271965&width=100"
+            alt="Casmart logo"
+            width="70"
+            height="30"
+          />
+        </a>
+
+        <div class="header-actions">
+          <button class="header-action-btn">
+            <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Sign in</p>
+          </button>
+
+          <button class="header-action-btn">
+            <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Search</p>
+          </button>
+
+          <button class="header-action-btn" id="open-cart-btn">
+            <ion-icon name="cart-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Cart</p>
+
+            <div class="btn-badge green" id="cart-count" aria-hidden="true">0</div>
+          </button>
+
+          <button class="header-action-btn">
+            <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+
+            <p class="header-action-label">Wishlisht</p>
+
+            <div class="btn-badge" aria-hidden="true">2</div>
+          </button>
+        </div>
+
+        <button class="nav-open-btn" data-nav-open-btn aria-label="Open Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navbar" data-navbar>
+          <div class="navbar-top">
+            <a href="#" class="logo">
+               <img
+            src="https://loyi.pk/cdn/shop/files/loyi_logo.png?v=1739271965&width=100"
+            alt="Casmart logo"
+            width="70"
+            height="30"
+          />
+            </a>
+
+            <button
+              class="nav-close-btn"
+              data-nav-close-btn
+              aria-label="Close Menu"
+            >
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+
+          <ul class="navbar-list">
+            <li>
+              <a href="/" class="navbar-link">Home</a>
+            </li>
+
+            <li>
+              <a href="shop.html" class="navbar-link">Shop</a>
+            </li>
+
+            <li>
+              <a href="about.html" class="navbar-link">About</a>
+            </li>
+
+            <li>
+              <a href="blog.html" class="navbar-link">Blog</a>
+            </li>
+
+            <li>
+              <a href="contact.html" class="navbar-link">Contact</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+
+    <section class="blog-hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title" style="margin: 0 auto">About Casmart</h1>
+        <p class="hero-subtitle">Design · Quality · Everyday style</p>
+      </div>
+    </section>
+    <!-- ===== WHO WE ARE ===== -->
+    <main>
+      <section class="about-intro">
+        <div class="container grid two-col">
+          <figure class="about-media">
+            <img
+              src="assets/images/about.jfif"
+              alt="Casmart studio"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="about-content">
+            <h2>Who We Are</h2>
+            <p>
+              LOYI is a dermatologically-aligned skincare brand focused on safe,
+              effective and science-backed formulas. Our mission is to create
+              everyday skincare solutions that bring visible results without
+              complications.
+            </p>
+
+            <p>
+              From Niacinamide-enhanced BB Cream to Vitamin-C serums and
+              oil-free moisturizers, every product is developed with high
+              quality actives, optimized stability and real-world skin needs. We
+              believe skincare should feel good, perform well and support
+              healthy skin from the first use.
+            </p>
+
+            <ul class="about-features">
+              <li>Dermatologist inspired formulas</li>
+              <li>Active ingredients with proven benefits</li>
+              <li>Safe for everyday use</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MISSION ===== -->
+      <section class="about-mission">
+        <div class="container center">
+          <h2>Our Mission</h2>
+          <p class="muted">
+            To make science-based skincare simple, affordable and results-driven
+            — so everyone can achieve healthy, confident skin.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== TEAM ===== -->
+      <section class="about-team">
+        <div class="container">
+          <h2>Meet The Team</h2>
+          <p class="muted">
+            The people behind LOYI who build, test and constantly improve our
+            products.
+          </p>
+
+          <div class="team-grid">
+            <article class="team-card">
+              <img src="assets/images/frontend.jfif" alt="Pakeeza Ghazal" />
+              <h3>Pakeeza Ghazal</h3>
+              <p class="role">Lead Frontend Engineer — React & UI</p>
+            </article>
+
+            <article class="team-card">
+              <img src="assets/images/backend.jfif" alt="Hunza Masood" />
+              <h3>Hunza Masood</h3>
+              <p class="role">
+                Backend & DevOps Engineer — Node.js, MongoDB, AWS
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="cart-modal" aria-hidden="true">
+      <div
+        class="cart-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping cart"
+      >
+        <div class="cart-header">
+          <h3>Shopping Cart</h3>
+          <div style="display: flex; gap: 10px">
+            <button
+              id="clear-cart"
+              class="btn-small bg-green"
+              title="Clear cart"
+              style="background-color: red; color: white"
+            >
+              Clear
+            </button>
+            <button
+              id="close-cart"
+              class="btn-small"
+              style="background-color: orangered; color: white"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+        <div class="cart-body" id="cart-items">
+          <!-- items rendered here -->
+        </div>
+        <div class="cart-footer">
+          <div>
+            <strong>Subtotal:</strong>
+            <span id="cart-subtotal">&pound;0.00</span>
+          </div>
+          <div>
+            <button
+              id="checkout-btn"
+              class="btn-small"
+              style="background-color: green; color: white"
+            >
+              Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER (minimal) ===== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year"></span> Casmart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // small helper
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- 
+    - custom js link
+  -->
+    <script src="./assets/js/script.js"></script>
+    
+    <!-- 
+    - universal cart script
+  -->
+    <script src="./assets/js/cart.js"></script>
+
+    <!-- 
+    - ionicon link
+  -->
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

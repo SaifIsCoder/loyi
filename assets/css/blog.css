@@ -1,0 +1,233 @@
+/* Blog styles (drop at ./assets/css/blog.css)
+   Uses your global font and simple variables. Copy variables into your main :root if present.
+*/
+
+:root {
+  --middle-blue-green: hsl(176, 35%, 63%);
+  --sonic-silver: hsl(0, 0%, 44%);
+  --eerie-black: hsl(0, 0%, 9%);
+  --cultured: hsl(0, 0%, 96%);
+  --white: hsl(0, 0%, 100%);
+  --ff-jost: "Jost", sans-serif;
+  --section-padding: 60px;
+  --transition-1: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--ff-jost);
+  color: var(--eerie-black);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+/* container */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* header */
+.site-header {
+  border-bottom: 1px solid #eee;
+  background: var(--white);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.logo img {
+  height: 28px;
+}
+.main-nav a {
+  color: var(--sonic-silver);
+  margin-left: 18px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.main-nav a.active {
+  color: var(--middle-blue-green);
+}
+
+/* hero */
+.blog-hero {
+  padding: 60px 0;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.02));
+  display: flex;
+
+}
+.hero-title {
+  margin: 0 auto;
+
+  font-size: 2rem;
+  white-space: nowrap;
+}
+.hero-subtitle {
+  margin-top: 8px;
+  color: var(--sonic-silver);
+}
+
+/* layout */
+.section {
+  padding: var(--section-padding) 0;
+}
+.grid.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 36px;
+  align-items: start;
+}
+
+/* posts */
+.posts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.post-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(20, 20, 20, 0.04);
+}
+.post-thumb img {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+.post-body {
+  flex: 1;
+}
+.post-meta {
+  font-size: 0.85rem;
+  color: var(--sonic-silver);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.post-title {
+  margin: 0 0 8px 0;
+  font-size: 1.15rem;
+}
+.post-title a {
+  color: var(--eerie-black);
+  text-decoration: none;
+}
+.post-excerpt {
+  margin: 0 0 10px;
+  color: var(--sonic-silver);
+}
+.read-more {
+  color: var(--middle-blue-green);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* pagination */
+.pagination {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.pagination .page {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--sonic-silver);
+  border: 1px solid #eee;
+}
+
+/* sidebar widgets */
+.sidebar .widget {
+  background: var(--white);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(20, 20, 20, 0.03);
+}
+.widget h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+}
+.input-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* post single */
+.post-article .post-header {
+  margin-bottom: 20px;
+}
+.post-article .post-header h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+.post-feature img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 18px;
+}
+.post-content h2,
+.post-content h3 {
+  margin-top: 16px;
+}
+.post-content p {
+  color: var(--sonic-silver);
+}
+
+/* footer */
+.site-footer {
+  border-top: 1px solid #eee;
+  padding: 20px 0;
+  text-align: center;
+  color: var(--sonic-silver);
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .grid.layout {
+    grid-template-columns: 1fr;
+  }
+  .post-thumb img {
+    width: 160px;
+    height: 110px;
+  }
+}
+@media (max-width: 520px) {
+  .post-card {
+    flex-direction: column;
+  }
+  .post-thumb img {
+    width: 100%;
+    height: 220px;
+  }
+  .main-nav {
+    display: none;
+  }
+}

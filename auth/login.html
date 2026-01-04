@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | E-Shop</title>
+
+  
+    <!-- Font Awesome for Toggle Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Firebase (compat) - your firebase.js should initialize the app -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="../assets/js/firebase.js" defer></script>
+
+    <!-- Internal CSS: modern, responsive, accessible -->
+    <style>
+      :root{
+        --bg1: #f7f9ff;
+        --bg2: #eef2ff;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --accent2: #7c3aed;
+        --danger: #dc2626;
+      }
+
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(180deg,var(--bg1),var(--bg2));
+        color:#0b1220;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+      }
+
+      .container{
+        min-height:100vh;
+        display:grid;
+        grid-template-columns: 1fr 480px;
+        gap:32px;
+        align-items:center;
+        padding:36px;
+      }
+
+      .image-side{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      }
+      .image-side img{
+        width:92%;
+        max-width:600px;
+        border-radius:14px;
+        box-shadow: 0 14px 40px rgba(11,17,34,0.06);
+      }
+
+      .form-side{
+        background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+        padding:28px;
+        border-radius:14px;
+        box-shadow: 0 12px 36px rgba(11,17,34,0.06);
+      }
+
+      .form-side h1{
+        margin:0 0 6px 0;
+        font-size:22px;
+        letter-spacing:-0.2px;
+      }
+      .form-side p.lead{
+        margin:0 0 18px 0;
+        color:var(--muted);
+        font-size:14px;
+      }
+
+      form {
+        display:flex;
+        flex-direction:column;
+        gap:14px;
+        margin-top:10px;
+      }
+
+      input[type="email"],
+      input[type="password"]{
+        width:100%;
+        height:46px;
+        padding:10px 14px;
+        border-radius:10px;
+        border:1px solid #e6e9ef;
+        background:#fbfcfe;
+        font-size:14px;
+        outline:none;
+        transition:box-shadow .12s ease, border-color .12s ease, transform .06s ease;
+      }
+      input[type="email"]:focus,
+      input[type="password"]:focus{
+        border-color: rgba(37,99,235,0.9);
+        box-shadow: 0 10px 30px rgba(37,99,235,0.06);
+        transform: translateY(-1px);
+      }
+
+      /* Password container and toggle button */
+      .password-container{
+        position:relative;
+        width:100%;
+      }
+      .password-container input{
+        padding-right:48px; /* room for button */
+      }
+      .toggle-password-btn{
+        position:absolute;
+        right:8px;
+        top:50%;
+        transform:translateY(-50%);
+        height:36px;
+        width:36px;
+        border-radius:8px;
+        border:none;
+        background:transparent;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        color:#55607a;
+        font-size:16px;
+      }
+      .toggle-password-btn:focus{
+        outline: 3px solid rgba(124,58,237,0.12);
+      }
+      .toggle-password-btn:hover{ color: #ff8f9c; }
+
+      .forgot-wrap{ text-align:right; margin-top:6px; }
+      .forgot-wrap a{ color:var(--accent); text-decoration:none; font-weight:600; font-size:14px; }
+      .forgot-wrap a:hover{ text-decoration:underline; }
+
+      button[type="submit"]{
+        height:48px;
+        border-radius:12px;
+        border:none;
+        cursor:pointer;
+        font-weight:700;
+        font-size:15px;
+        color:#fff;
+        background: linear-gradient(90deg,var(--accent),var(--accent2));
+        box-shadow: 0 10px 30px rgba(37,99,235,0.12), inset 0 -2px 0 rgba(255,255,255,0.08);
+        transition: transform .12s ease, opacity .12s ease;
+      }
+      button[type="submit"]:hover{ transform: translateY(-2px); opacity:0.98; }
+
+      p.small{ margin:0; text-align:center; color:var(--muted); font-size:14px; }
+      p.small a{ color:var(--accent); font-weight:600; }
+
+      /* Error visual */
+      .error { color: var(--danger); font-size:13px; min-height:1em; }
+
+      /* Responsive */
+      @media (max-width:900px){
+        .container{ grid-template-columns: 1fr; padding:18px; gap:18px; }
+        .image-side img{ display:none; } /* hide the illustration on small screens */
+        .form-side{ padding:20px; }
+      }
+    </style>
+
+    <!-- Single consolidated script: toggle + forgot + login -->
+    <script defer>
+      // Wait for DOM
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const forgotLink = document.getElementById('forgotLink');
+        const form = document.getElementById('loginForm');
+
+        // If any of these elements are missing, avoid errors
+        if (toggleBtn && passwordInput) {
+          // Start with eye icon
+          toggleBtn.setAttribute('aria-pressed', 'false');
+          toggleBtn.setAttribute('aria-label', 'Show password');
+
+          toggleBtn.addEventListener('click', () => {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+
+            // swap icon classes (Font Awesome)
+            toggleBtn.querySelector('i').classList.toggle('fa-eye');
+            toggleBtn.querySelector('i').classList.toggle('fa-eye-slash');
+
+            toggleBtn.setAttribute('aria-pressed', String(isHidden));
+            toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+            // keep focus for keyboard users
+            toggleBtn.focus();
+          });
+
+          // keyboard: Enter/Space toggles
+          toggleBtn.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              toggleBtn.click();
+            }
+          });
+        }
+
+        // Toast notification helper
+        function showToast(message, type = 'info', duration = 3000) {
+          const toast = document.createElement('div');
+          const bgColor = {
+            success: '#28a745',
+            error: '#dc3545',
+            info: '#17a2b8',
+            warning: '#ffc107'
+          }[type] || '#17a2b8';
+          
+          toast.textContent = message;
+          toast.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${bgColor};
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease-out;
+            max-width: 400px;
+            word-wrap: break-word;
+          `;
+          
+          if (!document.querySelector('#toast-styles')) {
+            const style = document.createElement('style');
+            style.id = 'toast-styles';
+            style.textContent = `
+              @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+              }
+              @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+              }
+            `;
+            document.head.appendChild(style);
+          }
+          
+          document.body.appendChild(toast);
+          setTimeout(() => {
+            toast.style.animation = 'slideOut 0.3s ease-out';
+            setTimeout(() => toast.remove(), 300);
+          }, duration);
+        }
+
+        // Input prompt helper (replaces prompt)
+        function showPrompt(message) {
+          return new Promise((resolve) => {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+              position: fixed;
+              inset: 0;
+              background: rgba(0, 0, 0, 0.5);
+              z-index: 10001;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 20px;
+            `;
+            
+            const dialog = document.createElement('div');
+            dialog.style.cssText = `
+              background: #fff;
+              border-radius: 12px;
+              padding: 24px;
+              max-width: 400px;
+              width: 100%;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            `;
+            
+            const input = document.createElement('input');
+            input.type = 'email';
+            input.placeholder = 'Enter your email';
+            input.style.cssText = `
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              margin: 10px 0;
+              font-size: 14px;
+            `;
+            
+            dialog.innerHTML = `
+              <p style="margin: 0 0 10px 0; font-size: 16px; color: #333;">${message}</p>
+            `;
+            dialog.appendChild(input);
+            
+            const btnContainer = document.createElement('div');
+            btnContainer.style.cssText = 'display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;';
+            
+            const cancelBtn = document.createElement('button');
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.style.cssText = 'padding: 8px 16px; border: 1px solid #ddd; background: #fff; border-radius: 6px; cursor: pointer; font-size: 14px;';
+            
+            const okBtn = document.createElement('button');
+            okBtn.textContent = 'OK';
+            okBtn.style.cssText = 'padding: 8px 16px; border: none; background: #2563eb; color: #fff; border-radius: 6px; cursor: pointer; font-size: 14px;';
+            
+            btnContainer.appendChild(cancelBtn);
+            btnContainer.appendChild(okBtn);
+            dialog.appendChild(btnContainer);
+            overlay.appendChild(dialog);
+            document.body.appendChild(overlay);
+            
+            input.focus();
+            
+            const cleanup = () => {
+              overlay.style.opacity = '0';
+              overlay.style.transition = 'opacity 0.2s';
+              setTimeout(() => overlay.remove(), 200);
+            };
+            
+            const handleOk = () => {
+              const value = input.value.trim();
+              cleanup();
+              resolve(value || null);
+            };
+            
+            okBtn.addEventListener('click', handleOk);
+            cancelBtn.addEventListener('click', () => {
+              cleanup();
+              resolve(null);
+            });
+            
+            input.addEventListener('keypress', (e) => {
+              if (e.key === 'Enter') handleOk();
+            });
+            
+            overlay.addEventListener('click', (e) => {
+              if (e.target === overlay) {
+                cleanup();
+                resolve(null);
+              }
+            });
+          });
+        }
+
+        if (forgotLink) {
+          forgotLink.addEventListener('click', async (ev) => {
+            ev.preventDefault();
+            const email = await showPrompt('Enter your email to reset password:');
+            if (!email) return;
+            try {
+              await firebase.auth().sendPasswordResetEmail(email);
+              showToast('Password reset email sent! Check your inbox.', 'success');
+            } catch (err) {
+              showToast(err.message || 'Failed to send reset email.', 'error');
+            }
+          });
+        }
+
+        // Real-time validation functions
+        function validateLoginEmail() {
+          const el = document.getElementById('email');
+          const err = document.getElementById('err-email');
+          const v = (el.value || "").trim();
+          
+          if (v.length > 0) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(v)) {
+              err.textContent = "Please enter a valid email address.";
+              el.setAttribute("aria-invalid", "true");
+              return false;
+            }
+            err.textContent = "";
+            el.removeAttribute("aria-invalid");
+            return true;
+          } else {
+            err.textContent = "";
+            el.removeAttribute("aria-invalid");
+            return true;
+          }
+        }
+        
+        function validateLoginPassword() {
+          const el = passwordInput;
+          const err = document.getElementById('err-password');
+          const v = el.value;
+          
+          if (v.length > 0) {
+            if (v.length < 6) {
+              err.textContent = "Password must be at least 6 characters.";
+              el.setAttribute("aria-invalid", "true");
+              return false;
+            }
+            err.textContent = "";
+            el.removeAttribute("aria-invalid");
+            return true;
+          } else {
+            err.textContent = "";
+            el.removeAttribute("aria-invalid");
+            return true;
+          }
+        }
+        
+        // Add real-time validation listeners
+        const emailInput = document.getElementById('email');
+        if (emailInput) {
+          emailInput.addEventListener('input', validateLoginEmail);
+          emailInput.addEventListener('blur', validateLoginEmail);
+        }
+        if (passwordInput) {
+          passwordInput.addEventListener('input', validateLoginPassword);
+          passwordInput.addEventListener('blur', validateLoginPassword);
+        }
+
+        if (form) {
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            // Validate before submission
+            const emailValid = validateLoginEmail();
+            const passwordValid = validateLoginPassword();
+            if (!emailValid || !passwordValid) {
+              showToast('Please fix the errors in the form.', 'error');
+              return;
+            }
+            
+            try {
+              await firebase.auth().signInWithEmailAndPassword(email, password);
+              // success
+              showToast('Login successful!', 'success');
+              setTimeout(() => {
+                window.location = '../index.html';
+              }, 1000);
+            } catch (err) {
+              const errorMsg = err.message || 'Login failed';
+              showToast(errorMsg, 'error');
+              // Show error in password field for auth errors
+              const errEl = document.getElementById('err-password');
+              if (errEl) {
+                errEl.textContent = errorMsg;
+                passwordInput.setAttribute("aria-invalid", "true");
+              }
+            }
+          });
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="image-side" aria-hidden="true">
+        <img src="/assets/images/Login.svg" alt="Login illustration" />
+      </div>
+
+      <div class="form-side" role="region" aria-labelledby="loginTitle">
+        <h1 id="loginTitle">Login as User</h1>
+        <p class="lead">Welcome back — sign in to continue shopping.</p>
+
+        <form id="loginForm" novalidate>
+          <div>
+            <input type="email" id="email" placeholder="Email" required autocomplete="off" />
+            <div id="err-email" class="error" aria-live="polite"></div>
+          </div>
+
+          <div class="password-container">
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+              autocomplete="off"
+            />
+            <!-- accessible button (contains the FA icon) -->
+            <button
+              type="button"
+              id="togglePassword"
+              class="toggle-password-btn"
+              aria-label="Show password"
+              title="Show password"
+            >
+              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="err-password" class="error" aria-live="polite"></div>
+
+          <div class="forgot-wrap">
+            <a href="#" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button type="submit">Login</button>
+
+          <p class="small">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
